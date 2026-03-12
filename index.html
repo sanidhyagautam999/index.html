@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+background:black;
+overflow:hidden;
+font-family:'Poppins',sans-serif;
+color:white;
+text-align:center;
+}
+
+
+
+.floating{
+position:absolute;
+color:#ff66cc;
+font-weight:600;
+animation: float 7s linear infinite;
+z-index:20;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+50%{
+opacity:1;
+}
+100%{
+transform:translateY(-100vh);
+opacity:0;
+}
+}
+
+/* Photo */
+
+#photo{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+width:350px;
+border-radius:20px;
+box-shadow:0 0 40px pink;
+transition:0.8s;
+z-index:5;
+}
+
+
+
+canvas{
+position:absolute;
+top:0;
+left:0;
+z-index:1;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<canvas id="fireworks"></canvas>
+
+<img id="photo" src="Bhumi.jpeg">
+
+<script>
+
+/* Floating Text */
+
+let name="Happy Birthday Bhumi 💖";
+
+function floatingText(){
+
+let text=document.createElement("div");
+text.className="floating";
+text.innerText=name;
+
+text.style.left=Math.random()*100+"vw";
+text.style.fontSize=(20+Math.random()*30)+"px";
+
+document.body.appendChild(text);
+
+setTimeout(()=>text.remove(),7000);
+
+}
+
+setInterval(floatingText,400);
+
+
+/* Fireworks */
+
+let canvas=document.getElementById("fireworks");
+let ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+
+function createFirework(){
+
+let x=Math.random()*canvas.width;
+let y=Math.random()*canvas.height/2;
+
+for(let i=0;i<60;i++){
+
+particles.push({
+x:x,
+y:y,
+vx:(Math.random()-0.5)*6,
+vy:(Math.random()-0.5)*6,
+life:100,
+color:`hsl(${Math.random()*360},100%,60%)`
+});
+
+}
+
+}
+
+function animate(){
+
+ctx.fillStyle="rgba(0,0,0,0.2)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+particles.forEach((p,index)=>{
+
+ctx.fillStyle=p.color;
+ctx.fillRect(p.x,p.y,3,3);
+
+p.x+=p.vx;
+p.y+=p.vy;
+p.life--;
+
+if(p.life<=0){
+particles.splice(index,1);
+}
+
+});
+
+requestAnimationFrame(animate);
+
+}
+
+setInterval(createFirework,1200);
+animate();
+
+
+/* Show Photo in Center */
+
+setTimeout(()=>{
+document.getElementById("photo").style.transform="translate(-50%,-50%) scale(1)";
+},4000);
+
+</script>
+
+</body>
+</html>
